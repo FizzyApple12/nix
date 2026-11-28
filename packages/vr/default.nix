@@ -34,7 +34,20 @@
       pkgs.lighthouse-steamvr
       # pkgs.baballonia
       # pkgs.vrcft
+      pkgs.iw
     ];
+  };
+
+  boot = {
+    extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom=US
+    '';
+  };
+
+  security = {
+    rtkit = {
+      enable = true;
+    };
   };
 
   systemd = {

@@ -45,6 +45,10 @@
       ];
     };
 
+    kernelModules = [
+      "ntsync"
+    ];
+
     kernelParams = [
       "mem_sleep_default=disk"
       "rtc_cmos.use_acpi_alarm=1"
