@@ -73,8 +73,8 @@
             ];
           };
           flags = {
-            chmod_f = "660";
-            chmod_d = "770";
+            chmod-f = "660";
+            chmod-d = "770";
           };
         };
         "/public" = {
