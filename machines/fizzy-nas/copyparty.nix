@@ -18,8 +18,8 @@
         no-reload = true;
         ignored-flag = false;
         xff-src = "100.116.200.80/16, 100.99.234.2/16, lan";
-        chmod-f = "777";
-        chmod-d = "777";
+        chmod-f = "666";
+        chmod-d = "666";
         fk = 4;
         re-maxage = 60;
         e2dsa = true;
@@ -62,22 +62,15 @@
             A = [
               "fizzyapple12"
               "vanss"
+              "theshadoweevee"
             ];
           };
         };
-        "/files/fizzyapple12" = {
-          path = "/storage/file/fizzyapple12";
+        "/files/\${u}" = {
+          path = "/storage/files/\${u}";
           access = {
             A = [
-              "fizzyapple12"
-            ];
-          };
-        };
-        "/files/vanss" = {
-          path = "/storage/file/vanss";
-          access = {
-            A = [
-              "vanss"
+              "\${u}"
             ];
           };
         };
@@ -90,12 +83,36 @@
             A = [
               "fizzyapple12"
               "vanss"
+              "theshadoweevee"
             ];
           };
         };
       };
 
       openFilesLimit = 8192;
+    };
+  };
+
+  users = {
+    users = {
+      copyparty = {
+        extraGroups = [
+          "fizzyapple12_copyparty"
+          "vanss_copyparty"
+          "theshadoweevee_copyparty"
+        ];
+      };
+
+      fizzyapple12 = {
+        extraGroups = [
+          "fizzyapple12_copyparty"
+        ];
+      };
+      theshadoweevee = {
+        extraGroups = [
+          "theshadoweevee_copyparty"
+        ];
+      };
     };
   };
 }
