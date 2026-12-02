@@ -62,7 +62,7 @@
             A = [
               "fizzyapple12"
               "vanss"
-              "theshadoweevee"
+              "lumi.malloy"
             ];
           };
         };
@@ -87,7 +87,7 @@
             A = [
               "fizzyapple12"
               "vanss"
-              "theshadoweevee"
+              "lumi.malloy"
             ];
           };
         };
