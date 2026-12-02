@@ -49,12 +49,6 @@
         fizzyapple12.passwordFile = config.age.secrets.copyparty-password-fizzyapple12.path;
       };
 
-      groups = {
-        admins = [
-          "@Copyparty-Admins"
-        ];
-      };
-
       volumes = {
         "/files" = {
           path = "/storage/files";
