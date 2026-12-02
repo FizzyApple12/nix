@@ -60,9 +60,8 @@
           path = "/storage/files";
           access = {
             A = [
-              "fizzyapple12"
-              "vanss"
-              "lumi.malloy"
+              "@Copyparty Trusted"
+              "@Copyparty Admins"
             ];
           };
         };
@@ -85,9 +84,8 @@
               "*"
             ];
             A = [
-              "fizzyapple12"
-              "vanss"
-              "lumi.malloy"
+              "@Copyparty Trusted"
+              "@Copyparty Admins"
             ];
           };
         };
