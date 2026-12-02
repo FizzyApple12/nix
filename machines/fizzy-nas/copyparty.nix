@@ -60,8 +60,8 @@
           path = "/storage/files";
           access = {
             A = [
-              "@[Copyparty Trusted]"
-              "@[Copyparty Admins]"
+              "@Copyparty-Trusted"
+              "@Copyparty-Admins"
             ];
           };
         };
@@ -84,8 +84,8 @@
               "*"
             ];
             A = [
-              "@[Copyparty Trusted]"
-              "@[Copyparty Admins]"
+              "@Copyparty-Trusted"
+              "@Copyparty-Admins"
             ];
           };
         };
