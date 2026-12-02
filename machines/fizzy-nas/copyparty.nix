@@ -19,7 +19,7 @@
         ignored-flag = false;
         xff-src = "100.116.200.80/16, 100.99.234.2/16, lan";
         chmod-f = "666";
-        chmod-d = "666";
+        chmod-d = "777";
         fk = 4;
         re-maxage = 60;
         e2dsa = true;
@@ -72,6 +72,10 @@
             A = [
               "\${u}"
             ];
+          };
+          flags = {
+            chmod_f = "660";
+            chmod_d = "770";
           };
         };
         "/public" = {
