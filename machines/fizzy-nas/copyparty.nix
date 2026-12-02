@@ -94,6 +94,11 @@
   };
 
   users = {
+    groups = {
+      "fizzyapple12_copyparty" = {};
+      "vanss_copyparty" = {};
+      "theshadoweevee_copyparty" = {};
+    };
     users = {
       copyparty = {
         extraGroups = [
