@@ -27,4 +27,6 @@ in {
   "secrets/age-files/radicale-secret.age".publicKeys = users ++ systems;
   "secrets/age-files/soulseek-env.age".publicKeys = users ++ systems;
   "secrets/age-files/service-email-password.age".publicKeys = users ++ systems;
+  "secrets/age-files/backup/pbs-client-password.age".publicKeys = users ++ systems;
+  "secrets/age-files/backup/fizzy-desktop/backup-encryption-key.age".publicKeys = users ++ systems;
 }

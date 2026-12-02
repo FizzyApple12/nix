@@ -13,6 +13,7 @@
     ../generic/audio.nix
     ./networking.nix
     ../generic/printing
+    ../generic/backup.nix
 
     ../../packages/desktop
     ../../packages/vr
