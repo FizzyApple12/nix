@@ -61,6 +61,23 @@
           access = {
             A = [
               "fizzyapple12"
+              "vanss"
+            ];
+          };
+        };
+        "/files/fizzyapple12" = {
+          path = "/storage/file/fizzyapple12";
+          access = {
+            A = [
+              "fizzyapple12"
+            ];
+          };
+        };
+        "/files/vanss" = {
+          path = "/storage/file/vanss";
+          access = {
+            A = [
+              "vanss"
             ];
           };
         };
