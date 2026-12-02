@@ -34,11 +34,11 @@
         rss = true;
 
         shr = "/share";
-        shr-adm = ["fizzyapple12"];
+        shr-adm = [ "@Copyparty-Admins" ];
 
         idp-h-usr = "x-authentik-username";
         idp-h-grp = "x-authentik-groups";
-        idp-adm = ["fizzyapple12"];
+        idp-adm = [ "@Copyparty-Admins" ];
         idp-login = "https://files.fizzyapple12.com/oauth/authorize";
         idp-login-t = "sign in with authentik";
         idp-store = 3;
@@ -51,7 +51,7 @@
 
       groups = {
         admins = [
-          "fizzyapple12"
+          "@Copyparty-Admins"
         ];
       };
 
