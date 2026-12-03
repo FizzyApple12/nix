@@ -34,8 +34,8 @@
   networking = {
     firewall = {
       enable = true;
-      allowedTCPPorts = [22 80 443 50300];
-      allowedUDPPorts = [22 80 443 50300];
+      allowedTCPPorts = [22 80 443 389 636 1414 1415 50300 55000];
+      allowedUDPPorts = [22 80 443 389 636 1414 1415 50300 55000];
     };
   };
 
