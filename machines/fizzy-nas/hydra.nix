@@ -16,7 +16,7 @@
       owner = "hydra";
       group = "hydra";
     };
-    packageSigningKey = {
+    hydraPackageSigningKey = {
       file = secrets/age-files/packageSigningKey.age;
       mode = "770";
       owner = "hydra";
@@ -54,7 +54,7 @@
           </provider>
         </oidc>
 
-        binary_cache_secret_key_file = ${config.age.secrets.packageSigningKey.path}
+        binary_cache_secret_key_file = ${config.age.secrets.hydraPackageSigningKey.path}
       '';
     };
   };
