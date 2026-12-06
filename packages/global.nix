@@ -97,7 +97,7 @@
 
       pkgs.fuse
       pkgs.samba
-      pkgs.jmtpfs
+      # pkgs.jmtpfs
       pkgs.cifs-utils
       pkgs.nfs-utils
 

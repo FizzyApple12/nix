@@ -25,7 +25,7 @@
           pkgs.obs-studio-plugins.obs-pipewire-audio-capture
           pkgs.obs-studio-plugins.obs-shaderfilter
           pkgs.obs-studio-plugins.obs-composite-blur
-          pkgs.obs-studio-plugins.obs-dvd-screensaver
+          # pkgs.obs-studio-plugins.obs-dvd-screensaver
         ];
       })
     ];

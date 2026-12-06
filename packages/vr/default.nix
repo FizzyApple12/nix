@@ -30,7 +30,8 @@
 
   environment = {
     systemPackages = [
-      pkgs.wayvr
+      # pkgs.wayvr
+      (pkgs.callPackage ./wayvr/package.nix {})
       pkgs.lighthouse-steamvr
       # pkgs.baballonia
       # pkgs.vrcft

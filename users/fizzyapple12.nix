@@ -41,7 +41,7 @@
       packages = [
         pkgs.zsh
         pkgs.oh-my-zsh
-        pkgs.rdesktop
+        # pkgs.rdesktop
         pkgs.nix-output-monitor
       ];
 
@@ -124,7 +124,7 @@
           cleanup-configuration = "sudo nix-collect-garbage -d && nix-collect-garbage -d";
           configure = "zeditor /etc/nixos";
 
-          windows = "rdesktop -A \"C:\\\\SeamlessRDP\\\\seamlessrdpshell.exe\" -K -s \"explorer.exe\" -u AD\\\\Administrator 100.81.140.43 -v -0";
+          # windows = "rdesktop -A \"C:\\\\SeamlessRDP\\\\seamlessrdpshell.exe\" -K -s \"explorer.exe\" -u AD\\\\Administrator 100.81.140.43 -v -0";
 
           configuration-git = "git -C /etc/nixos/ ";
         };
