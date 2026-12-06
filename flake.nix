@@ -19,8 +19,8 @@
     agenix-rekey.inputs.nixpkgs.follows = "nixpkgs";
 
     # hydra.url = "github:FizzyApple12/hydra/oidc-fixes";
-    hydra.url = "git+https://git.lix.systems/lix-project/hydra";
-    hydra.inputs.nixpkgs.follows = "nixpkgs";
+    # hydra.url = "git+https://git.lix.systems/lix-project/hydra?ref=lix-2.95";
+    # hydra.inputs.nixpkgs.follows = "nixpkgs";
 
     quickshell.url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
     quickshell.inputs.nixpkgs.follows = "nixpkgs";
@@ -48,7 +48,7 @@
     flake-utils,
     agenix,
     agenix-rekey,
-    hydra,
+    # hydra,
     quickshell,
     authentik-nix,
     copyparty,
