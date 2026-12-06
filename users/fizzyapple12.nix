@@ -24,7 +24,7 @@
         keys = let
           authorizedKeys = pkgs.fetchurl {
             url = "https://github.com/fizzyapple12.keys";
-            sha256 = "sha256-OgybzYsNBIRj/8COT0UUvzSSmcdimC7gHDUAy+LZSG0=";
+            sha256 = "sha256-C9J9HwaJ1i9eIu9whFJ6okBMFuT0zWzfv7OHNlhaU/4=";
           };
         in
           pkgs.lib.splitString "\n" (builtins.readFile authorizedKeys);
