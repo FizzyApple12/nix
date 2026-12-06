@@ -27,7 +27,7 @@
   services = {
     hydra = {
       enable = true;
-      port = 6000;
+      port = 4000;
       hydraURL = "https://hydra.fizzyapple12.com";
       notificationSender = "hydra@fizzyapple12.com";
       useSubstitutes = true;

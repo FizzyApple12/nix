@@ -124,7 +124,7 @@
           forceSSL = true;
           locations = {
             "/" = {
-              proxyPass = "http://100.99.234.2:6000";
+              proxyPass = "http://100.99.234.2:4000";
               recommendedProxySettings = true;
               proxyWebsockets = true;
             };

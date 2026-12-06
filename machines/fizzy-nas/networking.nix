@@ -6,8 +6,8 @@
   networking = {
     useDHCP = lib.mkDefault false;
     firewall = {
-      allowedTCPPorts = [80 443 2200 3000 3210 3389 5030 5232 6000 6636 8443 30140 30141 50300];
-      allowedUDPPorts = [3210 6000 50300];
+      allowedTCPPorts = [80 443 2200 3000 3210 3389 4000 5030 5232 6636 8443 30140 30141 50300];
+      allowedUDPPorts = [3210 4000 50300];
     };
     bridges = {
       br0 = {
