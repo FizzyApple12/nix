@@ -39,7 +39,7 @@
             enable = 1
 
             display_name = "FizzyApple12's Auth"
-            discovery_uri = "https://auth.fizzyapple12.com/application/o/hydra/.well-known/openid-configuration"
+            discovery_url = "https://auth.fizzyapple12.com/application/o/hydra/.well-known/openid-configuration"
 
             client_id = "zmeo51vVMdMbyMaHOOCP1jIFpyGLLB2YMHlhcBRP"
             client_secret_file = ${config.age.secrets.hydraOIDC.path}
@@ -48,8 +48,11 @@
 
             role_claim = "groups"
             <role_mapping>
-              Hydra-Admins = admin, bump-to-front
-              Hydra-Users = cancel-build, create-projects, restart-jobs
+              Hydra-Admins = admin
+              Hydra-Admins = bump-to-front
+              Hydra-Users = cancel-build
+              Hydra-Users = create-projects
+              Hydra-Users = restart-jobs
             </role_mapping>
           </provider>
         </oidc>
