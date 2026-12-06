@@ -14,6 +14,7 @@
 
     ./postgres.nix
     ./forgejo.nix
+    ./hydra.nix
     ./authentik.nix
     ./incus.nix
     ./copyparty.nix
