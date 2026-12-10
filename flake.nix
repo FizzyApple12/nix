@@ -80,7 +80,7 @@
 
         specialArgs =
           {
-            inherit inputs hostname hostPubkey configDir is-tiny is-desktop;
+            inherit inputs hostname hostPubkey configDi is-desktop is-tiny is-builder;
           }
           // specialArgs;
 
