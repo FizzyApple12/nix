@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   pkgs,
   ...
@@ -25,39 +26,35 @@
   };
 
   services = {
-    hydra = {
+    hydra-dev = {
       enable = true;
       port = 4000;
       hydraURL = "https://hydra.fizzyapple12.com";
       notificationSender = "hydra@fizzyapple12.com";
       useSubstitutes = true;
       extraConfig = ''
-        local_auth_enabled = 0
+        binary_cache_secret_key_file = ${config.age.secrets.hydraPackageSigningKey.path}
+
+        allow_import_from_derivation = true
+
+        enable_hydra_login = 0
 
         <oidc>
-          <provider authentik>
-            enable = 1
+          enable = 1
 
-            display_name = "FizzyApple12's Auth"
-            discovery_url = "https://auth.fizzyapple12.com/application/o/hydra/.well-known/openid-configuration"
+          name = "FizzyApple12's Auth"
+          config_uri = "https://auth.fizzyapple12.com/application/o/hydra/.well-known/openid-configuration"
 
-            client_id = "zmeo51vVMdMbyMaHOOCP1jIFpyGLLB2YMHlhcBRP"
-            client_secret_file = ${config.age.secrets.hydraOIDC.path}
+          client_id = "zmeo51vVMdMbyMaHOOCP1jIFpyGLLB2YMHlhcBRP"
+          client_secret_file = ${config.age.secrets.hydraOIDC.path}
 
-            extra_scopes = groups
+          scopes = openid email profile groups
 
-            role_claim = "groups"
-            <role_mapping>
-              Hydra-Admins = admin
-              Hydra-Admins = bump-to-front
-              Hydra-Users = cancel-build
-              Hydra-Users = create-projects
-              Hydra-Users = restart-jobs
-            </role_mapping>
-          </provider>
+          <groups_to_roles>
+            Hydra-Admins = admin, bump-to-front
+            Hydra-Users = cancel-build, create-projects, restart-jobs
+          </groups_to_roles>
         </oidc>
-
-        binary_cache_secret_key_file = ${config.age.secrets.hydraPackageSigningKey.path}
       '';
     };
   };

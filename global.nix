@@ -15,7 +15,6 @@
   age.secrets.packageSigningKey.file = secrets/age-files/packageSigningKey.age;
 
   nix = {
-    package = pkgs.lixPackageSets.latest.lix;
     settings = {
       experimental-features = ["flakes" "nix-command"];
       extra-substituters = [
@@ -95,20 +94,6 @@
     extraOptions = ''
       builders-use-substitutes = true
     '';
-  };
-
-  nixpkgs = {
-    overlays = [
-      (final: prev: {
-        inherit
-          (prev.lixPackageSets.latest)
-          nix-direnv
-          nix-eval-jobs
-          nix-fast-build
-          colmena
-          ;
-      })
-    ];
   };
 
   # janky hack to fix agenix (is this even needed anymore?)

@@ -3,6 +3,9 @@
   description = "";
 
   inputs = {
+    lix.url = "git+https://git.lix.systems/lix-project/lix";
+    lix.inputs.nixpkgs.follows = "nixpkgs";
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
@@ -18,9 +21,9 @@
     agenix-rekey.url = "github:oddlama/agenix-rekey";
     agenix-rekey.inputs.nixpkgs.follows = "nixpkgs";
 
-    # hydra.url = "github:FizzyApple12/hydra/oidc-fixes";
-    # hydra.url = "git+https://git.lix.systems/lix-project/hydra?ref=lix-2.95";
-    # hydra.inputs.nixpkgs.follows = "nixpkgs";
+    hydra.url = "git+https://git.lix.systems/lix-project/hydra";
+    hydra.inputs.lix.follows = "lix";
+    hydra.inputs.nixpkgs.follows = "nixpkgs";
 
     quickshell.url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
     quickshell.inputs.nixpkgs.follows = "nixpkgs";
@@ -41,6 +44,7 @@
 
   outputs = {
     self,
+    lix,
     nixpkgs,
     nixpkgs-unstable,
     nixos-hardware,
@@ -48,7 +52,7 @@
     flake-utils,
     agenix,
     agenix-rekey,
-    # hydra,
+    hydra,
     quickshell,
     authentik-nix,
     copyparty,
@@ -82,6 +86,7 @@
         modules =
           [
             mainConfigPath
+            lix.nixosModules.default
             home-manager.nixosModules.home-manager
             agenix.nixosModules.default
             agenix-rekey.nixosModules.default
@@ -133,7 +138,13 @@
           system = "x86_64-linux";
           modules = [
             authentik-nix.nixosModules.default
+
+            hydra.nixosModules.hydra
+
             copyparty.nixosModules.default
+          ];
+          overlays = [
+            hydra.overlays.default
           ];
         };
 
