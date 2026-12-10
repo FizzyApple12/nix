@@ -202,7 +202,7 @@
             lib.flip lib.genAttrs
             (name: {toplevel = self.nixosConfigurations.${name}.config.system.build.toplevel;})
             [
-              "ip-172-31-18-248.ec2.internal"
+              "nginx-reverse-proxy"
             ];
         };
       };
