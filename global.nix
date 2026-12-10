@@ -5,6 +5,7 @@
   hostname,
   config,
   is-tiny,
+  is-builder,
   ...
 }: {
   imports = [
@@ -48,36 +49,40 @@
           }
         ]
       )
-      ++ [
-        {
-          hostName = "nix-builder-1";
-          sshUser = "fizzyapple12";
-          protocol = "ssh";
-          maxJobs = 48;
-          # it's a container, it's slower
-          speedFactor = 0.5;
-          systems = [
-            "x86_64-linux"
-            "aarch64-linux"
-          ];
-          supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
-          mandatoryFeatures = [];
-        }
-        {
-          hostName = "nix-builder-2";
-          sshUser = "fizzyapple12";
-          protocol = "ssh";
-          maxJobs = 48;
-          # it's a container, it's slower
-          speedFactor = 0.5;
-          systems = [
-            "x86_64-linux"
-            "aarch64-linux"
-          ];
-          supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
-          mandatoryFeatures = [];
-        }
-      ];
+      ++ (
+        if is-builder
+        then []
+        else [
+          {
+            hostName = "nix-builder-1";
+            sshUser = "fizzyapple12";
+            protocol = "ssh-ng";
+            maxJobs = 48;
+            # it's a container, it's slower
+            speedFactor = 0.5;
+            systems = [
+              "x86_64-linux"
+              "aarch64-linux"
+            ];
+            supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
+            mandatoryFeatures = [];
+          }
+          {
+            hostName = "nix-builder-2";
+            sshUser = "fizzyapple12";
+            protocol = "ssh-ng";
+            maxJobs = 48;
+            # it's a container, it's slower
+            speedFactor = 0.5;
+            systems = [
+              "x86_64-linux"
+              "aarch64-linux"
+            ];
+            supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
+            mandatoryFeatures = [];
+          }
+        ]
+      );
     gc = {
       automatic = true;
       dates = "weekly";

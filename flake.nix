@@ -71,6 +71,7 @@
       overlays ? [],
       is-desktop ? false,
       is-tiny ? false,
+      is-builder ? false,
     }: let
       mainConfigPath = "${toString configDir}/configuration.nix";
     in
@@ -169,6 +170,7 @@
           hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEtAN6YOHIK2ODfBLN8NVUKV8Boq2aw4xi0jt35EVvqs";
           configDir = ./machines/nix-builder;
           system = "x86_64-linux";
+          is-builder = true;
         };
 
         "nix-builder-2" = mkNixosSystem {
@@ -176,6 +178,7 @@
           hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINI4FnwXCGejKjX8hMRDHTPgQFKkzm2UlkMy50gGBnf0";
           configDir = ./machines/nix-builder;
           system = "x86_64-linux";
+          is-builder = true;
         };
       };
 
