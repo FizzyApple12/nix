@@ -54,7 +54,8 @@
         then []
         else [
           {
-            hostName = "nix-builder-1";
+            # nix-builder-1
+            hostName = "100.78.245.75";
             sshUser = "fizzyapple12";
             protocol = "ssh-ng";
             maxJobs = 48;
@@ -68,7 +69,8 @@
             mandatoryFeatures = [];
           }
           {
-            hostName = "nix-builder-2";
+            # nix-builder-2
+            hostName = "100.94.158.19";
             sshUser = "fizzyapple12";
             protocol = "ssh-ng";
             maxJobs = 48;
