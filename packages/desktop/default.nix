@@ -33,7 +33,7 @@
               config.allowUnfree = true;
             };
           in {
-            vencord = nixpkgs-master.vencord;
+            vesktop = nixpkgs-master.vesktop;
           }
         )
       )
@@ -94,7 +94,8 @@
 
       pkgs.alacritty
 
-      (pkgs.discord-canary.override {withVencord = true;})
+      # (pkgs.discord-canary.override {withVencord = true;})
+      pkgs.vesktop
       pkgs.element-desktop
       pkgs.thunderbird
       pkgs.teams-for-linux
