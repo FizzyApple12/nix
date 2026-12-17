@@ -152,9 +152,9 @@
         # ip-172-31-18-248.ec2.internal
         "nginx-reverse-proxy" = mkNixosSystem {
           hostname = "nginx-reverse-proxy";
-          hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN7j6pEbZ1kiS8bJD1nShCaOY1c+YkD6tD6Ugr+1SDiv";
+          hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPpjuThvW1KyRVYbJ9FlgxTMh6jfwhA/oYHRd38kk7dJ";
           configDir = ./machines/nginx-reverse-proxy;
-          system = "aarch64-linux";
+          system = "x86_64-linux";
           is-tiny = true;
         };
 
@@ -196,17 +196,19 @@
               "fizzy-desktop"
               "fizzy-laptop"
 
+              "nginx-reverse-proxy"
+
               "hydra"
 
               "nix-builder-1"
               "nix-builder-2"
             ];
-          aarch64-linux =
-            lib.flip lib.genAttrs
-            (name: {toplevel = self.nixosConfigurations.${name}.config.system.build.toplevel;})
-            [
-              "nginx-reverse-proxy"
-            ];
+          # aarch64-linux =
+          #   lib.flip lib.genAttrs
+          #   (name: {toplevel = self.nixosConfigurations.${name}.config.system.build.toplevel;})
+          #   [
+          #     "nginx-reverse-proxy"
+          #   ];
         };
       };
     }

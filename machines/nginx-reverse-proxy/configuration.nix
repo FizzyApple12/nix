@@ -4,28 +4,46 @@
   ...
 }: {
   imports = [
-    "${modulesPath}/virtualisation/amazon-image.nix"
+    "${modulesPath}/profiles/qemu-guest.nix"
 
     ../../global.nix
+
+    ../generic/intel-cpu.nix
 
     ./nginx.nix
     ./mediamtx.nix
   ];
 
   nixpkgs = {
-    hostPlatform = lib.mkDefault "aarch64-linux";
+    hostPlatform = lib.mkDefault "x86_64-linux";
   };
 
-  ec2 = {
-    efi = true;
+  boot = {
+    initrd = {
+      availableKernelModules = [
+        "ata_piix"
+        "uhci_hcd"
+        "virtio_pci"
+        "virtio_scsi"
+        "sd_mod"
+      ];
+    };
+
+    loader = {
+      grub = {
+        enable = true;
+        device = "/dev/sda";
+      };
+    };
   };
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 4 * 1024; # 4 GB
-    }
-  ];
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/c374978e-70e7-4d49-a1ee-df2101480ce9";
+      fsType = "ext4";
+    };
+  };
+  swapDevices = [];
 
   time = {
     timeZone = "America/Indiana/Indianapolis";
@@ -34,8 +52,8 @@
   networking = {
     firewall = {
       enable = true;
-      allowedTCPPorts = [22 80 443 389 636 1414 1415 50300 55000];
-      allowedUDPPorts = [22 80 443 389 636 1414 1415 50300 55000];
+      allowedTCPPorts = [80 222 443 389 636 1414 1415 50300 55000];
+      allowedUDPPorts = [80 222 443 389 636 1414 1415 50300 55000];
     };
   };
 
