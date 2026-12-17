@@ -92,7 +92,7 @@
           SIGNING_EMAIL = "forgejo@fizzyapple12.com";
         };
         security = {
-          REVERSE_PROXY_TRUSTED_PROXIES = "127.0.0.0/8,::1/128,100.116.200.80";
+          REVERSE_PROXY_TRUSTED_PROXIES = "127.0.0.0/8,::1/128,100.121.24.16";
         };
         indexer = {
           REPO_INDEXER_ENABLED = true;
