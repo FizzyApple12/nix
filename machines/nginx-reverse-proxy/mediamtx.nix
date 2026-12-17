@@ -74,7 +74,7 @@
 
         rtsp = true;
         rtspTransports = ["tcp"];
-        rtspEncryption = "no";
+        # rtspEncryption = "no";
         rtspAddress = ":554";
         rtspAuthMethods = ["basic"];
 
