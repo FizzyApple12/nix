@@ -103,6 +103,13 @@
           "theshadoweevee_copyparty"
         ];
       };
+      slskd = {
+        extraGroups = [
+          "fizzyapple12_copyparty"
+          "vanss_copyparty"
+          "theshadoweevee_copyparty"
+        ];
+      };
 
       fizzyapple12 = {
         extraGroups = [
