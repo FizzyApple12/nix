@@ -3,18 +3,20 @@
     overlays = [
       (
         self: super: {
-          # ndi-6 = pkgs.callPackage ./ndi-6/package.nix {};
+          ndi-6 = pkgs.callPackage ./ndi-6/package.nix {};
         }
       )
       (
         self: super: (
           let
-            nixpkgs-unstable = import inputs.nixpkgs-unstable {
+            nixpkgs-master = import inputs.nixpkgs-master {
               inherit (self) system;
+              config.allowUnfree = true;
             };
           in {
-            wrapOBS = nixpkgs-unstable.wrapOBS;
-            obs-studio-plugins = nixpkgs-unstable.obs-studio-plugins;
+            # ndi-6 = nixpkgs-master.ndi-6;
+            wrapOBS = nixpkgs-master.wrapOBS;
+            obs-studio-plugins = nixpkgs-master.obs-studio-plugins;
           }
         )
       )
@@ -27,12 +29,12 @@
 
       pkgs.sonobus
       pkgs.crosspipe
-      # pkgs.ndi-6
+      pkgs.ndi-6
       (pkgs.wrapOBS {
         plugins = [
           pkgs.obs-studio-plugins.obs-vaapi
           pkgs.obs-studio-plugins.obs-noise
-          # pkgs.obs-studio-plugins.distroav
+          pkgs.obs-studio-plugins.distroav
           pkgs.obs-studio-plugins.wlrobs
           pkgs.obs-studio-plugins.obs-pipewire-audio-capture
           pkgs.obs-studio-plugins.obs-shaderfilter
